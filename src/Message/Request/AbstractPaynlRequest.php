@@ -50,7 +50,7 @@ abstract class AbstractPaynlRequest extends AbstractRequest
         return json_decode($lastResult->getBody(), true);
     }
 
-    public function sendRequestRestApi(string $endpoint, array $data = null, string $method = 'GET')
+    public function sendRequestRestApi(string $endpoint, ?array $data = null, string $method = 'GET')
     {
         $url = $this->restUri . $endpoint;
 
@@ -58,7 +58,7 @@ abstract class AbstractPaynlRequest extends AbstractRequest
     }
 
 
-    public function sendRequest(string $url, array $data = null, string $method = 'GET', bool $returnOnlyBody = true)
+    public function sendRequest(string $url, ?array $data = null, string $method = 'GET', bool $returnOnlyBody = true)
     {
         $headers = $this->getAuthHeader();
         $headers += ['Content-Type' => 'application/json', 'accept' => 'application/json'];
